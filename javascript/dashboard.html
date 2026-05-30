@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>dashboard</title>
+    <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+    <div class="overlay"></div>
+    
+    <div class="profile-panel">
+        <!-- دکمه اضافه کردن پست در گوشه صفحه -->
+        <button class="add-post-btn" id="addPostBtn">+</button>
+
+        <!-- بخش اصلی پنل -->
+        <div class="panel-container">
+            <!-- سمت چپ: پروفایل شخص -->
+            <div class="profile-sidebar">
+                <div class="profile-avatar" id="profileAvatar">
+                    <img src="https://ui-avatars.com/api/?background=0095f6&color=fff&size=120&name=User" alt="Avatar" class="profile-pic" id="avatarImg">
+                    <button class="change-avatar-btn" id="changeAvatarBtn">📷 Change Photo</button>
+                    <input type="file" id="avatarInput" accept="image/*" style="display: none;">
+                </div>
+                <div class="profile-info">
+                    <h2 id="profileName"></h2>
+                    <p class="bio" id="profileBio"></p>
+                </div>
+            </div>
+            <div class="nameAndBioModal">
+                <input class="nameinput" type="text" placeholder="Enter a Name..">
+                <input class="bioinput" type="text" placeholder="Enter a Bio..">
+                <button class="okaymodalbtn">OKAY</button>
+            </div>
+            <div class="info-sidebar">
+                <div class="location-box">
+                    <div class="location-header">
+                        <span class="location-icon">📍</span>
+                        <h3>Location</h3>
+                    </div>
+                    <p class="location-text" id="locationText">...</p>
+                    <button class="edit-location-btn" id="editLocationBtn">My Location</button>
+                </div>
+                
+                <div class="stats-box">
+                    <div class="stat">
+                        <span class="stat-number" id="postCount">0</span>
+                        <span class="stat-label">Posts</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-number" id="followerCount">0</span>
+                        <span class="stat-label">Followers</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-number" id="followingCount">0</span>
+                        <span class="stat-label">Following</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- بخش پایینی: کانتینر پست‌ها -->
+        <div class="posts-container">
+            <h3 class="posts-title">📸 My Posts</h3>
+            <div class="posts-grid" id="postsGrid">
+                <div class="empty-posts">No posts yet. Click the + button to create your first post!</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- مودال ساخت پست -->
+    <div class="createpost-modal">
+        <input class="title" type="text" placeholder="Enter title..">
+        <input class="fileinput" type="file" accept="image/*">
+        <textarea class="caption" placeholder="Write your caption..."></textarea>
+        <button class="okay">CREATE</button>
+    </div>
+
+    <script src="dashboard.js"></script>
+</body>
+</html>
